@@ -10,7 +10,7 @@
     .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
     .btn { display: inline-block; background: #111827; color: #ffffff !important; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; }
     .muted { color: #6b7280; font-size: 12px; }
-    a { color: #111827; }
+    a { color: #111827; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -19,11 +19,18 @@
       <p>Здравствуйте,</p>
       <p>Для завершения регистрации подтвердите ваш email. Нажмите на кнопку ниже:</p>
       <p>
-        <a class="btn" href="{{ .ConfirmationURL }}">Подтвердить email</a>
+        <a
+          class="btn"
+          href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&redirect_to={{ .RedirectTo }}"
+        >
+          Подтвердить email
+        </a>
       </p>
       <p class="muted">
         Если кнопка не работает, скопируйте и вставьте адрес в браузер:<br/>
-        <a href="{{ .ConfirmationURL }}">{{ .ConfirmationURL }}</a>
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&redirect_to={{ .RedirectTo }}">
+          {{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&redirect_to={{ .RedirectTo }}
+        </a>
       </p>
       <p>Если вы не регистрировались на нашем сайте, просто проигнорируйте это письмо.</p>
       <p>С уважением,<br/>Команда поддержки</p>
@@ -31,4 +38,3 @@
   </div>
 </body>
 </html>
-
