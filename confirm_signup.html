@@ -21,15 +21,15 @@
       <p>
         <a
           class="btn"
-          href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&redirect_to={{ .RedirectTo }}"
+          href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=%2Fauth%2Fverified%3Fstatus%3Dsuccess%26first_time%3Dtrue"
         >
           Подтвердить email
         </a>
       </p>
       <p class="muted">
         Если кнопка не работает, скопируйте и вставьте адрес в браузер:<br/>
-        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&redirect_to={{ .RedirectTo }}">
-          {{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&redirect_to={{ .RedirectTo }}
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=%2Fauth%2Fverified%3Fstatus%3Dsuccess%26first_time%3Dtrue">
+          {{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=%2Fauth%2Fverified%3Fstatus%3Dsuccess%26first_time%3Dtrue
         </a>
       </p>
       <p>Если вы не регистрировались на нашем сайте, просто проигнорируйте это письмо.</p>
